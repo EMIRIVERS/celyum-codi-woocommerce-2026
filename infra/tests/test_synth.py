@@ -150,3 +150,16 @@ def test_stage_waits_for_routes_referenced_by_throttling():
                  for key, r in t.find_resources("AWS::ApiGatewayV2::Route").items()}
     for route_key in stage["Properties"]["RouteSettings"]:
         assert route_ids[route_key] in stage["DependsOn"]
+
+
+def test_build_repetible_y_sin_lanzadores_locales():
+    import hashlib
+
+    def snapshot():
+        root = build(force=True)
+        assert not (root / "bin").exists()
+        assert (root / "codi/webhooks.py").is_file()
+        return {p.relative_to(root): hashlib.sha256(p.read_bytes()).digest()
+                for p in root.rglob("*") if p.is_file()}
+
+    assert snapshot() == snapshot()

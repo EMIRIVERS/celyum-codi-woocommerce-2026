@@ -18,3 +18,4 @@ dist/
 plugin/pey-codi-woocommerce/_probe.php
 plugin/pey-codi-woocommerce/**/probe.php
 docs/videos/_tmp/
+backend/.lambda-inputs

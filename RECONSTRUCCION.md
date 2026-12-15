@@ -16,7 +16,7 @@ python scripts/verificar.py
 
 Para repetir solo la síntesis y validación del paquete, usa `python scripts/verificar.py --solo-paquete`. Las plantillas, activos de Lambda y el paquete de tienda quedan en `infra/cdk.out/`. CDK gestiona la infraestructura AWS. El paquete de tienda se instala con las herramientas de la plataforma. Las credenciales, el dominio y las autorizaciones pertenecen al operador. No subas las salidas de una cuenta real al repositorio.
 
-La verificación ejecuta 78 pruebas del backend y 15 de infraestructura. Comprueba cuatro funciones Python 3.12, HTTP API, tres tablas DynamoDB, la instancia opcional de Lightsail y el contenido del paquete de tienda. La instalación normal utiliza solo `dist/pey-codi-woocommerce.zip`. La tienda de ejemplo utiliza `infra/cdk.out/footwear.zip`, que incluye la pasarela, dos plugins visuales, imágenes y doce productos.
+La verificación ejecuta 78 pruebas del backend y 16 de infraestructura. Comprueba cuatro funciones Python 3.12, HTTP API, tres tablas DynamoDB, la instancia opcional de Lightsail y el contenido del paquete de tienda. La prueba de repetibilidad genera dos paquetes de Lambda desde cero y compara cada archivo por SHA-256. El empaquetador descarta lanzadores de la máquina local y rehace el paquete si cambian el código o las dependencias. La instalación normal utiliza solo `dist/pey-codi-woocommerce.zip`. La tienda de ejemplo utiliza `infra/cdk.out/footwear.zip`, que incluye la pasarela, dos plugins visuales, imágenes y doce productos.
 
 ## Prueba del aparador sin banco
 

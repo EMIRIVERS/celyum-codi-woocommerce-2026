@@ -1,0 +1,413 @@
+/* Paga con CoDi: panel del comprador.
+ * Lenguaje visual (6-dic): tarjeta oscura autocontenida (casi negro con luz arena en diagonal), vidrio
+ * blanco 7 % con desenfoque, radios de 24–28 px, controles en píldora y monto como protagonista. Se ve
+ * igual en un tema claro u oscuro: todo va bajo .pey-codi, con su propia tipografía y un reinicio local.
+ * Movimiento: solo transform y opacity (el trazo del check es stroke-dashoffset, que solo repinta).
+ * Entradas con ease-out de 150–300 ms; el clímax «Pago recibido» dura ≈650 ms. */
+
+/* Inter Tight, subconjunto latino, variable 100–900 (SIL OFL 1.1, ver ../fonts/OFL.txt). Sin CDN. */
+@font-face {
+	font-family: "Pey Inter Tight";
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("../fonts/inter-tight-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Respaldo con las métricas de Inter Tight: si la fuente tarda, el cambio no mueve nada. */
+@font-face {
+	font-family: "Pey Inter Tight Fallback";
+	src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+	ascent-override: 100.51%;
+	descent-override: 25.03%;
+	line-gap-override: 0%;
+	size-adjust: 96.39%;
+}
+
+.pey-codi, .pey-codi-method {
+	--pey-bg: #0a0908;
+	--pey-glass: rgba(255, 255, 255, .07);
+	--pey-glass-up: rgba(255, 255, 255, .11);
+	--pey-line: rgba(255, 255, 255, .09);
+	--pey-text: #f5f2ed;
+	--pey-dim: #a8a198;
+	--pey-sand: #e2c29b;
+	--pey-green: #43cf92;
+	--pey-green-deep: #11291e;
+	--pey-amber: #ecb35e;
+	--pey-alert: #ff8f80;
+	--pey-light: rgba(214, 162, 102, .3);
+	--pey-light-soft: rgba(168, 114, 66, .18);
+	--pey-font: "Pey Inter Tight", "Pey Inter Tight Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--pey-out: cubic-bezier(.2, .8, .2, 1);
+	--pey-edge: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px var(--pey-line);
+}
+
+/* ---------- Tarjeta ---------- */
+.pey-codi.pey-codi {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	overflow: clip; /* recorta la luz que deriva sin volver el panel desplazable (el foco no lo corre de lado) */
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 520px;
+	margin: 32px 0;
+	padding: 32px 28px 28px;
+	border: 0;
+	border-radius: 28px;
+	background: var(--pey-bg);
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 24px 60px -20px rgba(10, 9, 8, .45);
+	color: var(--pey-text);
+	color-scheme: dark;
+	font-family: var(--pey-font);
+	font-size: 16px;
+	font-weight: 400;
+	font-style: normal;
+	line-height: 1.5;
+	letter-spacing: -.005em;
+	text-align: left;
+	text-transform: none;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-text-size-adjust: 100%;
+}
+/* Luz arena en diagonal: capa propia que deriva muy lento (solo transform, 26 s de ida y vuelta). */
+.pey-codi.pey-codi::after {
+	content: ""; position: absolute; inset: -12%; z-index: -2; pointer-events: none;
+	background:
+		radial-gradient(70% 38% at 92% 4%, var(--pey-light), transparent 70%),
+		radial-gradient(52% 30% at 2% 8%, var(--pey-light-soft), transparent 72%),
+		linear-gradient(152deg, var(--pey-light-soft) 6%, transparent 36%);
+	animation: pey-drift 26s ease-in-out infinite alternate;
+}
+/* Entrada de la tarjeta al cargar: fundido y 12 px hacia arriba, 280 ms. */
+#pey-codi-panel { animation: pey-card .28s cubic-bezier(.22, 1, .36, 1) both; }
+
+/* Reinicio local: el tema no cambia fuentes, márgenes ni colores dentro del panel. */
+.pey-codi.pey-codi *, .pey-codi.pey-codi *::before, .pey-codi.pey-codi *::after { box-sizing: border-box; }
+.pey-codi.pey-codi :where(h2, h3, p, form, fieldset, legend, label, strong, span, small, a, button, input, img, svg) {
+	margin: 0; padding: 0; border: 0; font-family: inherit; font-style: normal; color: inherit;
+	letter-spacing: inherit; text-transform: none; text-shadow: none; text-decoration: none;
+}
+.pey-codi.pey-codi :where(fieldset, legend, button, input, a) { background: none; box-shadow: none; }
+.pey-codi.pey-codi :where(h2, h3, p, strong, span) { font-size: inherit; line-height: inherit; font-weight: inherit; }
+.pey-codi.pey-codi .pey-codi__money *, .pey-codi.pey-codi .pey-codi__amount * { color: inherit; font: inherit; letter-spacing: inherit; }
+
+/* Tinte de «Pago recibido»: una capa que solo cambia de opacidad (halo verde desde arriba). */
+#pey-codi-panel::before, .pey-codi--paid::before {
+	content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+	background: radial-gradient(64% 40% at 50% 12%, rgba(67, 207, 146, .17), transparent 72%);
+	opacity: 0; transition: opacity .3s var(--pey-out);
+}
+.pey-codi--paid::before { opacity: 1; }
+#pey-codi-panel > * { position: relative; }
+
+/* ---------- Encabezado: título y monto ---------- */
+.pey-codi__head { margin: 0 0 28px; text-align: center; }
+#pey-codi-panel:not([data-state="choose"]) .pey-codi__head { display: none; }
+.pey-codi.pey-codi .pey-codi__heading {
+	font-size: 30px; font-weight: 700; line-height: 1.08; letter-spacing: -.045em; text-wrap: balance;
+}
+.pey-codi.pey-codi .pey-codi__money {
+	display: block; margin-top: 18px; font-size: 48px; font-weight: 700; line-height: 1;
+	letter-spacing: -.045em; font-variant-numeric: lining-nums proportional-nums; white-space: nowrap;
+}
+.pey-codi.pey-codi .pey-codi__cur { margin-left: .04em; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.pey-codi.pey-codi .pey-codi__money--wait { margin: 22px 0 22px; text-align: center; font-size: 44px; }
+
+.pey-codi.pey-codi .pey-codi__title {
+	margin: 18px 0 8px; font-size: 26px; font-weight: 700; line-height: 1.12; letter-spacing: -.04em;
+	text-align: center; text-wrap: balance;
+}
+.pey-codi__title:focus { outline: none; }
+.pey-codi.pey-codi .pey-codi__text { margin: 0 auto 4px; max-width: 34ch; color: var(--pey-dim); text-align: center; line-height: 1.5; }
+.pey-codi.pey-codi .pey-codi__sr {
+	position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+	clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.pey-codi__body { min-height: 120px; }
+.pey-codi__body.is-entering { animation: pey-enter .22s var(--pey-out) both; }
+
+/* Esqueleto: el mismo texto en líneas de vidrio, así el alto no cambia; al llegar el cobro aparece (200 ms). */
+.is-pending .pey-codi__ink, .is-pending .pey-codi__countdown {
+	color: transparent !important; background: rgba(255, 255, 255, .09); border-radius: 8px;
+	-webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.is-pending .pey-codi__bar span { opacity: 0; }
+.pey-codi.pey-codi .is-pending .pey-codi__live { background: rgba(255, 255, 255, .25); }
+.is-pending .pey-codi__live::after { animation: none; opacity: 0; }
+.is-revealed { animation: pey-fade .2s var(--pey-out) both; }
+
+/* ---------- Elegir: filas con mosaico circular, título, descripción y radio ---------- */
+.pey-codi.pey-codi .pey-codi__methods {
+	display: grid; gap: 4px; min-width: 0; padding: 8px; border-radius: 28px;
+	background: var(--pey-glass); box-shadow: var(--pey-edge);
+	-webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%);
+}
+.pey-codi.pey-codi .pey-codi__option {
+	position: relative; isolation: isolate; display: flex; align-items: center; gap: 14px;
+	min-height: 76px; padding: 12px 14px 12px 10px; border-radius: 22px; cursor: pointer;
+	-webkit-tap-highlight-color: transparent; transition: transform .16s var(--pey-out);
+}
+/* La fila marcada se aclara con una capa que solo cambia de opacidad. */
+.pey-codi__option::before {
+	content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+	background: var(--pey-glass-up); opacity: 0; transition: opacity .18s var(--pey-out);
+}
+.pey-codi__option.is-selected::before { opacity: 1; }
+@media (hover: hover) { .pey-codi__option:hover::before { opacity: .55; } .pey-codi__option.is-selected:hover::before { opacity: 1; } }
+.pey-codi__option:active { transform: scale(.98); transition-duration: .08s; }
+.pey-codi__option:has(.pey-codi__radio:focus-visible) { outline: 2px solid var(--pey-sand); outline-offset: 2px; }
+.pey-codi.pey-codi .pey-codi__radio {
+	position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+	clip: rect(0 0 0 0); white-space: nowrap; border: 0; opacity: 0; -webkit-appearance: none; appearance: none;
+}
+.pey-codi.pey-codi .pey-codi__tile {
+	flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+	background: var(--pey-glass-up); color: var(--pey-text);
+	transition: background-color 0s, color 0s;
+}
+.pey-codi__option.is-selected .pey-codi__tile { background: var(--pey-text); color: var(--pey-bg); }
+.pey-codi__icon, .pey-codi-method__tile svg {
+	display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7;
+	stroke-linecap: round; stroke-linejoin: round;
+}
+.pey-codi.pey-codi .pey-codi__optext { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.pey-codi.pey-codi .pey-codi__opttitle { font-size: 17px; font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
+.pey-codi.pey-codi .pey-codi__optdesc { font-size: 14.5px; line-height: 1.4; color: var(--pey-dim); }
+.pey-codi.pey-codi .pey-codi__mark {
+	flex: none; position: relative; width: 24px; height: 24px; border-radius: 50%;
+	box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .32);
+}
+.pey-codi__mark::after {
+	content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--pey-text);
+	opacity: 0; transform: scale(.4); transition: opacity .16s var(--pey-out), transform .16s var(--pey-out);
+}
+.pey-codi__option.is-selected .pey-codi__mark { box-shadow: inset 0 0 0 2px var(--pey-text); }
+.pey-codi__option.is-selected .pey-codi__mark::after { opacity: 1; transform: none; }
+
+/* Celular: etiqueta, campo en píldora y ayuda. */
+.pey-codi.pey-codi .pey-codi__field { display: block; margin-top: 22px; }
+.pey-codi.pey-codi .pey-codi__field[hidden] { display: none; }
+.pey-codi.pey-codi .pey-codi__label { display: block; margin: 0 0 10px 6px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.pey-codi.pey-codi .pey-codi__input {
+	display: block; width: 100%; height: 60px; min-height: 0; margin: 0; padding: 0 24px;
+	border: 0; border-radius: 999px; outline: 0;
+	background: var(--pey-glass); box-shadow: var(--pey-edge); color: var(--pey-text);
+	font-family: inherit; font-size: 20px; font-weight: 500; line-height: 60px; letter-spacing: .02em;
+	font-variant-numeric: tabular-nums; -webkit-appearance: none; appearance: none;
+}
+.pey-codi.pey-codi .pey-codi__input::placeholder { color: var(--pey-dim); opacity: 1; }
+.pey-codi.pey-codi .pey-codi__input:focus { outline: 2px solid var(--pey-sand); outline-offset: 2px; }
+.pey-codi.pey-codi .pey-codi__input[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--pey-alert); }
+.pey-codi__input.is-shaking { animation: pey-shake .28s var(--pey-out); }
+.pey-codi.pey-codi .pey-codi__help { margin: 10px 0 0 6px; font-size: 14.5px; line-height: 1.4; color: var(--pey-dim); }
+.pey-codi.pey-codi .pey-codi__help--error { color: var(--pey-alert); font-weight: 600; }
+
+/* ---------- Botones en píldora ---------- */
+.pey-codi.pey-codi .pey-codi__btn {
+	position: relative; overflow: hidden; isolation: isolate;
+	display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; height: auto;
+	margin: 0; padding: 14px 24px; border: 0; border-radius: 999px;
+	font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em;
+	text-align: center; text-decoration: none; text-transform: none; white-space: normal; cursor: pointer;
+	-webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-appearance: none; appearance: none;
+	transition: transform .16s var(--pey-out);
+}
+/* Hover y active: una capa que solo cambia de opacidad; el botón se hunde 2 % al tocarlo. */
+.pey-codi__btn::after {
+	content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+	background: currentColor; opacity: 0; transition: opacity .15s var(--pey-out);
+}
+.pey-codi.pey-codi .pey-codi__btn--primary, .pey-codi.pey-codi .pey-codi__btn--primary:hover,
+.pey-codi.pey-codi .pey-codi__btn--primary:focus, .pey-codi.pey-codi .pey-codi__btn--primary:visited {
+	background: var(--pey-text); color: var(--pey-bg);
+}
+.pey-codi.pey-codi .pey-codi__btn--ghost, .pey-codi.pey-codi .pey-codi__btn--ghost:hover, .pey-codi.pey-codi .pey-codi__btn--ghost:focus {
+	background: var(--pey-glass); box-shadow: var(--pey-edge); color: var(--pey-text);
+}
+.pey-codi.pey-codi .pey-codi__btn--text, .pey-codi.pey-codi .pey-codi__btn--text:hover, .pey-codi.pey-codi .pey-codi__btn--text:focus {
+	width: auto; min-height: 48px; margin: 10px auto 0; padding: 12px 20px; background: transparent; color: var(--pey-sand);
+}
+@media (hover: hover) {
+	.pey-codi__btn--primary:hover::after { opacity: .1; }
+	.pey-codi__btn--ghost:hover::after, .pey-codi__btn--text:hover::after { opacity: .07; }
+}
+.pey-codi__btn--primary:focus-visible::after { opacity: .1; }
+.pey-codi__btn--ghost:focus-visible::after, .pey-codi__btn--text:focus-visible::after { opacity: .07; }
+.pey-codi__btn:active { transform: scale(.98); transition-duration: .08s; }
+.pey-codi__btn--primary:active::after { opacity: .16; }
+.pey-codi__btn--ghost:active::after, .pey-codi__btn--text:active::after { opacity: .12; }
+.pey-codi.pey-codi .pey-codi__btn:focus-visible { outline: 2px solid var(--pey-sand); outline-offset: 3px; }
+.pey-codi.pey-codi .pey-codi__form .pey-codi__btn { margin-top: 22px; }
+.pey-codi.pey-codi .pey-codi__btn + .pey-codi__btn { margin-top: 12px; }
+.pey-codi.pey-codi .pey-codi__text + .pey-codi__btn { margin-top: 26px; }
+.pey-codi.pey-codi .pey-codi__linkslot { margin: 4px 0 18px; }
+
+/* ---------- Cargando ---------- */
+.pey-codi__loading { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 36px 0; color: var(--pey-dim); }
+.pey-codi.pey-codi .pey-codi__spinner {
+	display: block; width: 36px; height: 36px; border-radius: 50%;
+	border: 3px solid rgba(255, 255, 255, .12); border-top-color: var(--pey-sand); animation: pey-spin .8s linear infinite;
+}
+
+/* ---------- Mosaicos grandes (espera, vencido, error) ---------- */
+.pey-codi.pey-codi .pey-codi__tile--lg { width: 72px; height: 72px; margin: 4px auto 0; color: var(--pey-sand); }
+.pey-codi__tile--lg .pey-codi__icon { width: 30px; height: 30px; stroke-width: 1.6; }
+.pey-codi.pey-codi[data-state="expired"] .pey-codi__tile--lg { color: var(--pey-amber); background: rgba(236, 179, 94, .12); }
+.pey-codi.pey-codi[data-state="error"] .pey-codi__tile--lg { color: var(--pey-alert); background: rgba(255, 143, 128, .12); }
+
+/* Solicitud al celular: las ondas laten mientras se envía y se apagan al terminar su vuelta. */
+.pey-codi__pulse {
+	position: relative; display: grid; place-items: center; width: 72px; height: 72px; margin: 4px auto 0;
+	border-radius: 50%; background: var(--pey-glass-up);
+}
+.pey-codi__pulse::before, .pey-codi__pulse::after {
+	content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--pey-sand); opacity: 0; animation: pey-pulse 2.2s ease-out infinite;
+}
+.pey-codi__pulse::after { animation-delay: 1.1s; }
+.pey-codi__pulse.is-done-a::before, .pey-codi__pulse.is-done-b::after { animation: none; }
+.pey-codi__phone {
+	position: relative; z-index: 1; width: 30px; height: 30px; fill: none; stroke: var(--pey-sand);
+	stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* QR: tarjeta blanca; el marco existe desde el primer instante y el código aparece con escala y fundido (260 ms). */
+.pey-codi.pey-codi .pey-codi__qrframe {
+	display: grid; place-items: center; margin: 22px auto 0; padding: 18px; width: min(100%, 340px);
+	background: #fff; border-radius: 26px; box-shadow: 0 18px 48px -18px rgba(0, 0, 0, .6);
+}
+.pey-codi__qrslot { position: relative; display: grid; place-items: center; width: 100%; max-width: 304px; aspect-ratio: 1; }
+.pey-codi.pey-codi .pey-codi__qrslot .pey-codi__spinner { position: absolute; border-color: rgba(10, 9, 8, .1); border-top-color: var(--pey-bg); transition: opacity .15s ease-out; }
+.pey-codi.pey-codi .pey-codi__qr {
+	position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none;
+	image-rendering: pixelated; image-rendering: crisp-edges; opacity: 0; transform: scale(.96);
+	transition: opacity .26s var(--pey-out) .06s, transform .32s cubic-bezier(.22, 1, .36, 1) .06s;
+}
+.pey-codi__qrslot.is-ready .pey-codi__qr { opacity: 1; transform: none; }
+.pey-codi__qrslot.is-ready .pey-codi__spinner { opacity: 0; animation: none; }
+
+/* Estado en píldora con punto: «en vivo» con un halo lento; es lo único que late mientras se espera. */
+.pey-codi.pey-codi .pey-codi__hint {
+	display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; max-width: 100%;
+	min-height: 48px; margin: 0 auto; padding: 12px 20px 12px 16px; border-radius: 999px;
+	background: var(--pey-glass); box-shadow: var(--pey-edge); font-size: 15.5px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3;
+}
+.pey-codi.pey-codi .pey-codi__live { position: relative; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--pey-amber); }
+.pey-codi__live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: pey-live 2.4s ease-out infinite; }
+.pey-codi.pey-codi .pey-codi__hint.is-offline .pey-codi__live { background: var(--pey-alert); }
+.pey-codi__hint.is-offline .pey-codi__live::after { animation: none; opacity: 0; }
+
+/* Cuenta regresiva en vidrio: la barra se encoge con transform (sin recalcular layout). */
+.pey-codi.pey-codi .pey-codi__timer {
+	margin: 12px 0 0; padding: 16px 20px 18px; border-radius: 24px; background: var(--pey-glass); box-shadow: var(--pey-edge);
+}
+.pey-codi.pey-codi .pey-codi__timerrow { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 12px; color: var(--pey-dim); font-size: 15px; }
+.pey-codi.pey-codi .pey-codi__countdown {
+	display: inline-block; min-width: 3.1em; text-align: right; /* «10:00» → «9:59» sin mover la caja */
+	color: var(--pey-text); font-size: 22px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+}
+.pey-codi__bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.pey-codi__bar span { display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--pey-sand); transform-origin: left center; transition: transform 1s linear; }
+.pey-codi.pey-codi .pey-codi__timer.is-low .pey-codi__countdown { color: var(--pey-amber); }
+.pey-codi__timer.is-low .pey-codi__bar span { background: var(--pey-amber); }
+
+/* ---------- Pagado: clímax de ≈650 ms ----------
+ * 0 ms tinte · 0–360 círculo · 200–460 palomita · 260–520 título · 340–600 monto · 440–660 nota. */
+.pey-codi[data-state="paid"], .pey-codi.pey-codi--paid { text-align: center; }
+/* El panel conserva su alto (hold) y el cuerpo lo llena desde el mismo borde superior: el contenido se
+ * centra dentro del cuerpo, así el cuerpo no cambia de posición (CLS 0 también sin movimiento). */
+#pey-codi-panel[data-state="paid"], #pey-codi-panel[data-state="expired"], #pey-codi-panel[data-state="error"] {
+	display: flex; flex-direction: column;
+}
+#pey-codi-panel[data-state="paid"] .pey-codi__body, #pey-codi-panel[data-state="expired"] .pey-codi__body, #pey-codi-panel[data-state="error"] .pey-codi__body {
+	flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center;
+}
+#pey-codi-panel[data-state="paid"]::before { opacity: 1; }
+.pey-codi[data-state="paid"] .pey-codi__body { padding: 12px 0; }
+.pey-codi.pey-codi .pey-codi__check {
+	display: block; width: 96px; height: 96px; margin: 4px auto 0; border-radius: 50%; overflow: visible;
+	fill: none; stroke: var(--pey-green); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+	filter: drop-shadow(0 0 22px rgba(67, 207, 146, .34));
+}
+.pey-codi__check circle { fill: var(--pey-green-deep); }
+/* En el clímax el sello lleva un halo que late una sola vez (escala y opacidad, 700 ms). */
+.pey-codi.pey-codi .pey-codi__seal { position: relative; display: block; width: 96px; height: 96px; margin: 4px auto 0; }
+.pey-codi.pey-codi .pey-codi__seal .pey-codi__check { margin: 0; }
+.pey-codi__seal::before {
+	content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(67, 207, 146, .4); opacity: 0;
+	animation: pey-halo .7s cubic-bezier(.22, 1, .36, 1) .3s both;
+}
+.pey-codi.pey-codi .pey-codi__amount {
+	margin: 6px 0 10px; color: var(--pey-green); font-size: 48px; font-weight: 700; line-height: 1.05;
+	letter-spacing: -.045em; font-variant-numeric: lining-nums proportional-nums; white-space: nowrap;
+}
+.pey-codi.pey-codi .pey-codi__note { margin: 0; color: var(--pey-dim); font-size: 15.5px; }
+.pey-codi.pey-codi.pey-codi--paid .pey-codi__title { margin-top: 22px; font-size: 30px; }
+.pey-codi.pey-codi[data-state="paid"] .pey-codi__title { margin-top: 22px; font-size: 30px; }
+[data-state="paid"] .pey-codi__check { animation: pey-pop .36s var(--pey-out) both; }
+[data-state="paid"] .pey-codi__check circle { stroke-dasharray: 151; stroke-dashoffset: 151; animation: pey-draw .36s var(--pey-out) forwards; }
+[data-state="paid"] .pey-codi__check path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: pey-draw .26s var(--pey-out) .2s forwards; }
+[data-state="paid"] .pey-codi__title { animation: pey-rise .26s var(--pey-out) .26s both; }
+[data-state="paid"] .pey-codi__amount { animation: pey-rise .26s var(--pey-out) .34s both; }
+[data-state="paid"] .pey-codi__note { animation: pey-fade .22s var(--pey-out) .44s both; }
+
+/* ---------- Método en el checkout clásico y de Bloques: tarjeta oscura compacta ---------- */
+.pey-codi-method.pey-codi-method {
+	display: flex; gap: 14px; align-items: center; margin: 0; padding: 16px 18px 16px 14px; border-radius: 22px;
+	background:
+		radial-gradient(70% 90% at 100% 0%, var(--pey-light-soft), transparent 70%),
+		var(--pey-bg);
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, .06);
+	color: var(--pey-text); color-scheme: dark; font-family: var(--pey-font); font-size: 15px; line-height: 1.4; text-align: left;
+}
+.pey-codi-method.pey-codi-method :where(p, span, div, svg) { margin: 0; padding: 0; font-family: inherit; color: inherit; letter-spacing: normal; text-transform: none; }
+.pey-codi-method.pey-codi-method .pey-codi-method__tile {
+	flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+	background: rgba(255, 255, 255, .11); color: var(--pey-sand);
+}
+.pey-codi-method.pey-codi-method .pey-codi-method__text { display: grid; gap: 2px; min-width: 0; }
+.pey-codi-method.pey-codi-method .pey-codi-method__desc { font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; }
+.pey-codi-method.pey-codi-method .pey-codi-method__next { font-size: 14px; color: var(--pey-dim); }
+.pey-codi-method-icon { float: right; margin-left: 8px; border-radius: 50%; max-height: 28px; width: auto; }
+.pey-codi-blocks-label { display: inline-flex; align-items: center; gap: 10px; }
+.pey-codi-blocks-label img { width: 28px; height: 28px; border-radius: 50%; }
+
+@keyframes pey-card { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes pey-drift { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(-5%, 4%, 0) rotate(-4deg); } }
+@keyframes pey-halo { 0% { opacity: .55; transform: scale(1); } 100% { opacity: 0; transform: scale(1.75); } }
+@keyframes pey-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pey-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pey-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pey-pop { 0% { opacity: 0; transform: scale(.7); } 70% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: none; } }
+@keyframes pey-spin { to { transform: rotate(360deg); } }
+@keyframes pey-pulse { 0% { transform: scale(.9); opacity: .22; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes pey-live { 0% { transform: scale(1); opacity: .5; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes pey-draw { to { stroke-dashoffset: 0; } }
+@keyframes pey-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+
+@media (max-width: 480px) {
+	.pey-codi.pey-codi { margin: 24px 0; padding: 28px 16px 20px; border-radius: 26px; }
+	.pey-codi.pey-codi .pey-codi__heading { font-size: 27px; }
+	.pey-codi.pey-codi .pey-codi__money { font-size: 42px; }
+	.pey-codi.pey-codi .pey-codi__money--wait, .pey-codi.pey-codi .pey-codi__amount { font-size: 40px; }
+	.pey-codi.pey-codi .pey-codi__title { font-size: 24px; }
+	.pey-codi.pey-codi .pey-codi__methods { padding: 6px; border-radius: 26px; }
+	.pey-codi.pey-codi .pey-codi__option { gap: 12px; padding: 12px 12px 12px 8px; }
+	.pey-codi.pey-codi .pey-codi__qrframe { padding: 14px; border-radius: 24px; }
+	.pey-codi.pey-codi .pey-codi__hint { font-size: 15px; }
+}
+/* Sin movimiento: mismo contenido y mismos estados, todo aparece en su lugar final. */
+@media (prefers-reduced-motion: reduce) {
+	.pey-codi *, .pey-codi *::before, .pey-codi *::after, #pey-codi-panel::before {
+		animation: none !important; /* sin cuadros intermedios: todo nace en su estado final */
+		transition: none !important; /* una duración mínima seguiría interpolando todo (transition-property: all) */
+	}
+	.pey-codi__check circle, .pey-codi__check path { stroke-dashoffset: 0 !important; }
+	.pey-codi.pey-codi .pey-codi__spinner { animation: none !important; }
+	.pey-codi__btn:active, .pey-codi__option:active { transform: none; }
+	#pey-codi-panel, .pey-codi.pey-codi::after { animation: none !important; }
+	.pey-codi__seal::before { animation: none !important; opacity: 0 !important; }
+}
+.pey-codi.pey-codi .pey-codi__count { display: inline-block; text-align: left; }

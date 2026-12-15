@@ -1,0 +1,21 @@
+@font-face{font-family:"Celyum Inter Tight";src:url("inter-tight-latin.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+body{--cf-paper:#f2ede6;--cf-wall:#c9beb5;--cf-ink:#17140f;--cf-accent:#8f2a1c;background:var(--cf-paper);color:var(--cf-ink)}
+body,body :is(h1,h2,h3,h4,h5,h6,button,input,select,textarea,.button,.price,.amount,.wc-block-components-button,.pey-codi){font-family:"Celyum Inter Tight",sans-serif}
+body .site-header,body .site-footer{background:var(--cf-paper);color:var(--cf-ink);border-color:#cec5ba;padding-block:0}
+.cf-nav{display:flex;align-items:center;justify-content:space-between;min-height:78px;gap:20px}
+.cf-nav a{color:var(--cf-ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.cf-mark{font-size:27px;letter-spacing:-.055em;font-weight:800;white-space:pre}.cf-mark span{font-weight:400;white-space:pre}
+.cf-foot{padding:25px 0;margin:0;border-top:1px solid #c9beb5;font-size:14px}
+body .site-header .storefront-primary-navigation{display:none}
+body .site-main .woocommerce-products-header{padding:2rem 0 1rem}
+body h1,body h2{letter-spacing:-.045em}body .product_title{line-height:1.05;font-size:clamp(2.3rem,5vw,4rem);font-weight:550}
+.cf-edition,.cf-note{font-size:14px}.cf-edition{margin-bottom:1rem}.cf-note{color:#694234}
+body .woocommerce-breadcrumb{margin-bottom:1rem}
+body ul.products li.product img{width:100%;border-radius:2px}body ul.products li.product .woocommerce-loop-product__title{font-weight:550;line-height:1.1}
+body.woocommerce-shop .storefront-sorting{display:none}
+body.woocommerce-shop ul.products{display:grid;grid-template-columns:minmax(0,1fr);max-width:56rem}
+body.woocommerce-shop ul.products:before,body.woocommerce-shop ul.products:after{display:none}
+body.woocommerce-shop ul.products li.product{width:100%;margin:0 0 2rem;text-align:left}
+body .button.alt,body button.alt,body .cf-view,body .wc-block-components-checkout-place-order-button{background:var(--cf-ink);color:var(--cf-paper);border-radius:2px}
+body :focus-visible{outline:2px solid var(--cf-accent);outline-offset:3px}
+@media(max-width:767px){.cf-nav{min-height:64px}body .storefront-handheld-footer-bar{display:none}}

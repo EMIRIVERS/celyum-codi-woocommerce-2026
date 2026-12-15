@@ -1,0 +1,22 @@
+/* The payment module keeps its native QR bitmap, focus handling and expiry clock. */
+.cf-receipt #pey-codi-panel[data-method="qr"] {
+  --pey-text:#211f1b; --pey-dim:#635e56; --pey-sand:#3b352e; --pey-amber:#8b491d;
+  color-scheme:light;color:var(--pey-text);background:#faf8f3;border:1px solid #ccc6bb;
+  border-top:3px solid #312d27;border-radius:2px;box-shadow:none;
+  width:100%;max-width:460px;padding:clamp(20px,5vw,34px);margin:auto;
+}
+#pey-codi-panel[data-method="qr"]::after,#pey-codi-panel[data-method="qr"]::before {content:none}
+#pey-codi-panel[data-method="qr"] .pey-codi__body {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 10px}
+#pey-codi-panel[data-method="qr"] .pey-codi__body>* {grid-column:1/-1}
+#pey-codi-panel[data-method="qr"] .pey-codi__title {text-align:left;margin:0 0 7px;font-size:clamp(26px,5vw,32px);font-weight:560;letter-spacing:-.045em;color:var(--pey-text)}
+#pey-codi-panel[data-method="qr"] .pey-codi__text {text-align:left;max-width:34ch;margin:0;color:var(--pey-dim);font-size:15px}
+#pey-codi-panel[data-method="qr"] .pey-codi__qrframe {background:white;width:min(100%,300px);box-sizing:border-box;padding:20px;border:1px solid #d9d5cb;box-shadow:none;border-radius:0;margin:20px auto}
+#pey-codi-panel[data-method="qr"] .pey-codi__money--wait {grid-column:1;grid-row:4;margin:0;text-align:left;font-size:clamp(27px,6vw,36px);font-weight:580;letter-spacing:-.05em;color:var(--pey-text)}
+#pey-codi-panel[data-method="qr"] .pey-codi__hint {grid-column:2;grid-row:4;display:block;justify-self:end;text-align:right;align-self:center;max-width:16ch;background:none;box-shadow:none;margin:0;padding:0;min-height:0;color:var(--pey-dim);border:0;font-size:13px;font-weight:450}
+#pey-codi-panel[data-method="qr"] .pey-codi__hint.is-offline {color:#903d25}
+#pey-codi-panel[data-method="qr"] :is(.pey-codi__bar,.pey-codi__live){display:none}
+#pey-codi-panel[data-method="qr"] .pey-codi__timer {background:none;box-shadow:none;border:0;border-block:1px solid #cdc7bc;border-radius:0;margin:14px 0 4px;padding:10px 0}
+#pey-codi-panel[data-method="qr"] .pey-codi__timerrow {margin:0;color:var(--pey-dim);font-size:14px}
+#pey-codi-panel[data-method="qr"] .pey-codi__countdown {font:500 15px/1.4 ui-monospace,monospace;color:#322e29}
+#pey-codi-panel[data-method="qr"] .pey-codi__timer.is-low .pey-codi__countdown {color:#903d25}
+#pey-codi-panel[data-method="qr"] .pey-codi__btn--text {justify-self:start;justify-content:start;width:auto;margin:2px 0 0;padding:6px 0;min-height:44px;font-weight:500;font-size:14px;color:#39352f;text-decoration:underline;text-underline-offset:4px}

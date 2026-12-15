@@ -1,0 +1,396 @@
+/* CELYUM Footwear. La tienda es un solo cuarto: la pared de repisas llena la
+   pantalla, la barra y el pie flotan encima y la ficha aparece alrededor del
+   par cuando la cámara entra. El color sale del set: hueso del estuco,
+   papel del travertino, tinta para el texto y un coral oscuro para la luz. */
+
+.pagina {
+  --muro: #c9beb5;
+  --muro-sombra: #b9ada3;
+  --papel: #f2ede6;
+  --tinta: #17140f;
+  --tinta-2: rgba(23, 20, 15, 0.72);
+  --tinta-3: rgba(23, 20, 15, 0.6);
+  --linea: rgba(23, 20, 15, 0.18);
+  --acento: #8f2a1c; /* texto: 5:1 sobre el muro */
+  --chispa: #c9402f; /* sólo decorativo */
+  --curva: cubic-bezier(0.65, 0, 0.25, 1);
+  --cel-w: min(calc((100vw - 64px) / 4), calc((100dvh - 250px) / 3 * 1.5));
+  background: var(--muro);
+  color: var(--tinta);
+  min-height: 100dvh;
+  font-family: var(--demo-font), system-ui, sans-serif;
+  font-feature-settings: 'tnum' 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pagina :where(button) { color: inherit; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.pagina :focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+.sinScroll { overflow: hidden; }
+
+.oculto {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.salto {
+  position: fixed; left: 16px; top: -60px; z-index: 30;
+  background: var(--tinta); color: var(--papel); padding: 12px 16px; font-size: 13px; text-decoration: none;
+}
+.salto:focus { top: 16px; }
+.soloMovil { display: none; }
+
+/* ── Barra y pie: flotan sobre la pared ─────────────────────────────────── */
+
+.barra {
+  position: fixed; inset: 0 0 auto; z-index: 8; height: 88px; padding: 0 42px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
+  background: linear-gradient(rgba(201, 190, 181, 0.92), rgba(201, 190, 181, 0.6) 75%, transparent);
+}
+.marca {
+  display: flex; align-items: center; gap: 12px; width: max-content;
+  color: var(--tinta); text-decoration: none;
+  font-size: 25px; font-weight: 800; letter-spacing: -0.05em; line-height: 1;
+}
+.marca b { font-weight: 400; }
+.nav { display: flex; align-items: center; gap: 40px; }
+.nav a, .nav button, .btnBolsa {
+  position: relative; color: var(--tinta); font-size: 12px; letter-spacing: 0.01em; padding: 12px 0; text-decoration: none;
+}
+.nav sup { font-size: 8px; margin-left: 3px; }
+.nav a::after, .nav button::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 1px; background: var(--acento);
+  transform: scaleX(0); transform-origin: left; transition: transform 180ms;
+}
+.nav a:hover::after, .nav button:hover::after, .nav a[aria-current]::after { transform: scaleX(1); }
+.btnBolsa { justify-self: end; min-width: 72px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.pie {
+  position: fixed; inset: auto 0 0; z-index: 7; min-height: 64px; padding: 0 42px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px;
+  background: linear-gradient(transparent, rgba(201, 190, 181, 0.7) 25%, rgba(201, 190, 181, 0.95));
+}
+.pie p { margin: 0; font-size: 11px; color: var(--tinta-2); }
+.pie button { justify-self: end; padding: 12px 0; font-size: 11px; color: var(--tinta-2); }
+.pie button span { margin-left: 14px; color: var(--acento); }
+.pie button:hover { color: var(--tinta); }
+.edicion { display: flex; align-items: center; gap: 11px; font-size: 10px; letter-spacing: 0.13em; color: var(--tinta-2); }
+.edicion i { width: 5px; height: 5px; border-radius: 50%; background: var(--chispa); }
+.edicion b { font-weight: 400; opacity: 0.6; }
+
+/* ── Escena: la pared de repisas ───────────────────────────────────────── */
+
+.escena {
+  position: fixed; inset: 0; overflow: hidden; outline: 0;
+  display: grid; place-items: center; padding: 176px 32px 76px;
+  /* Sólo se ve más allá del muro (pantallas muy anchas o altas): sigue su luz. */
+  background: radial-gradient(ellipse 80% 90% at 22% 45%, #dccfc4, transparent 75%), linear-gradient(100deg, #cfc3b8, #b3a9a1 60%, #958d86);
+}
+
+.intro {
+  position: absolute; left: 48px; top: 112px; z-index: 2;
+  transition: opacity 300ms;
+}
+.intro p { margin: 0 0 14px; font-size: 10px; letter-spacing: 0.16em; color: var(--tinta-2); }
+.intro h1 { margin: 0; font-size: 30px; font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+.pagina:not([data-modo='pared']) .intro { opacity: 0; }
+
+/* La pared es UNA foto: la retícula de doce repisas (::after) y el muro que
+   la rodea (::before), compuestos con la misma luz por
+   scripts/footwear-imagenes.mjs. Los márgenes del muro (-90 % -35 % -60 %)
+   son los de ese script. Las celdas son botones transparentes encima de cada
+   repisa; la cámara escala la pared entera. */
+.pared {
+  position: relative;
+  display: grid; grid-template-columns: repeat(4, var(--cel-w));
+  transform-origin: 0 0;
+  transition: transform 900ms var(--curva);
+  will-change: transform;
+}
+/* En la pared la cámara se mueve despacio: mirar un par no es entrar a él. */
+.pagina[data-modo='pared'] .pared { transition: transform 1600ms var(--mirada); }
+.pagina { --mirada: cubic-bezier(0.22, 0.61, 0.24, 1); }
+
+/* El velo apaga la pared alrededor del par encendido; viaja con la mirada. */
+.velo {
+  position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none;
+  width: calc(var(--cel-w) * 14); height: calc(var(--cel-w) * 14);
+  margin: calc(var(--cel-w) * -7) 0 0 calc(var(--cel-w) * -7);
+  background: radial-gradient(ellipse calc(var(--cel-w) * 0.78) calc(var(--cel-w) * 0.56) at 50% 50%, transparent 42%, rgba(30, 21, 13, 0.34) 100%);
+  opacity: 0;
+  transition: transform 1600ms var(--mirada), opacity 700ms;
+}
+.velo[data-on] { opacity: 1; }
+@starting-style { .velo[data-on] { opacity: 0; } }
+.pared::before, .pared::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  background-position: center; background-size: 100% 100%; background-repeat: no-repeat;
+}
+.pared::before {
+  inset: -90% -35% -60%;
+  background-image: url('/wp-content/plugins/footwear-coleccion/media/muro-2400.webp');
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
+}
+.pared::after {
+  inset: 0;
+  background-image: image-set(url('/wp-content/plugins/footwear-coleccion/media/pared-1600.webp') 1x, url('/wp-content/plugins/footwear-coleccion/media/pared-2800.webp') 2x);
+}
+
+.celda {
+  position: relative; z-index: 0; display: block; width: var(--cel-w); text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.celda:focus-visible { outline-offset: -6px; }
+.foto { position: relative; display: block; aspect-ratio: 3 / 2; }
+.foto img, .destino { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+
+/* La luz: la repisa se enciende por debajo (una tira cálida en su canto y su
+   halo en el muro). Al instante, como un
+   interruptor. Medidas en % del recuadro: la repisa va de 11 % a 89 % de
+   ancho y de 66 % a 80 % de alto. */
+.luz {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(ellipse 46% 12% at 50% 84%, rgba(255, 170, 90, 0.9), transparent 80%);
+  mix-blend-mode: soft-light;
+}
+.luz::after {
+  content: ''; position: absolute; left: 11.5%; right: 11.5%; top: 79.2%; height: 1.1%;
+  border-radius: 50%;
+  background: rgba(255, 190, 120, 0.95);
+  box-shadow: 0 0 6px 1px rgba(255, 160, 80, 0.7), 0 10px 26px 6px rgba(255, 160, 80, 0.32);
+}
+.encendida { z-index: 1; }
+.encendida .luz { opacity: 1; transition: opacity 90ms; }
+
+.rotulo {
+  position: absolute; z-index: 2; left: 50%; top: 93%; transform: translate(-50%, 6px);
+  opacity: 0; pointer-events: none; white-space: nowrap; text-align: center;
+  font-size: clamp(10px, 0.85vw, 13px); letter-spacing: 0.14em; text-transform: uppercase; color: var(--acento);
+}
+.rotulo small { display: block; margin-top: 3px; font-size: 0.72em; letter-spacing: 0.2em; color: var(--tinta-2); }
+.pagina[data-modo='pared'] .encendida .rotulo { opacity: 1; transform: translate(-50%, 0); transition: opacity 90ms, transform 120ms; }
+.meta { display: none; }
+
+/* ── La cámara dentro: foto nítida y ficha alrededor ────────────────────── */
+
+.foco { position: fixed; z-index: 1; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+.foco .luzFicha { position: absolute; inset: 0; opacity: 1; }
+/* El mismo velo de la pared, en % del recuadro (la repisa mide 1 × 2/3 de
+   --cel-w): sin él la foto nítida se vería como un rectángulo más claro. */
+.focoVelo {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 78% 84% at 50% 50%, transparent 42%, rgba(30, 21, 13, 0.34) 100%);
+  transition: opacity 700ms;
+}
+.pagina[data-modo='ficha'] .focoVelo { opacity: 0; }
+.luzFicha { position: fixed; z-index: 2; inset: auto; }
+[data-modo='ficha'] .luzFicha { opacity: 1; transition: opacity 220ms; }
+
+.producto { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.pagina:not([data-modo='ficha']) .producto { visibility: hidden; }
+.fotoMovil { display: none; }
+
+.encabezado {
+  position: absolute; left: 48px; top: 112px; width: min(34%, 420px);
+  pointer-events: auto;
+}
+.kicker { margin: 0 0 18px; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta-2); }
+.encabezado h1 {
+  margin: 0 0 18px; outline: 0;
+  font-size: clamp(32px, 3.6vw, 60px); font-weight: 600; letter-spacing: -0.05em; line-height: 0.98;
+}
+.encabezado p:not(.kicker) { margin: 0; max-width: 30ch; font-size: 13px; line-height: 1.6; color: var(--tinta-2); }
+
+.plano {
+  position: absolute; top: 112px; right: 6%; width: clamp(260px, 24vw, 340px);
+  pointer-events: auto;
+}
+[data-modo='ficha'] .encabezado, [data-modo='ficha'] .plano { animation: llega 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+[data-modo='ficha'] .plano { animation-delay: 60ms; }
+@keyframes llega { from { opacity: 0; transform: translateY(8px); } }
+
+.nota { margin: 0 0 14px; font-size: 10px; letter-spacing: 0.16em; color: var(--tinta-2); }
+.compraCabeza {display:grid;gap:6px;border-top:2px solid var(--tinta);padding:16px 0;margin-bottom:12px;border-bottom:1px solid var(--linea)}
+.color {margin:0;font-size:24px;color:var(--tinta);font-weight:600;line-height:1.1;letter-spacing:-.025em}
+.precio {margin:0;font-size:16px;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.talla {border:0;margin:0;padding:0;min-width:0}
+.talla legend {font-size:15px;font-weight:600;padding:0;margin-bottom:10px}
+.talla legend span {margin-left:6px;font-size:12px;font-weight:400;color:var(--tinta-2)}
+.tallasGrid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.tallasGrid label {position:relative}
+.tallasGrid input {position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.tallasGrid span {display:grid;place-items:center;min-height:44px;border:1px solid #8f8276;background:#f2ede6b8;color:var(--tinta);font-size:14px;font-variant-numeric:tabular-nums}
+.tallasGrid input:checked + span {color:#fff;background:var(--tinta);border-color:var(--tinta)}
+.tallasGrid input:focus-visible + span {outline:2px solid var(--acento);outline-offset:2px}
+.tallasGrid input:disabled {cursor:not-allowed}
+.tallasGrid input:disabled + span {text-decoration:line-through;color:#695e54;border-color:#aa9e92;background:transparent}
+.agregar {display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;margin-top:16px;padding:0 16px!important;background:var(--tinta)!important;color:#fff!important;border-radius:3px;font-size:16px!important;font-weight:600!important}
+.agregar:disabled {background:#ded5cb!important;color:#60554b!important;cursor:not-allowed!important}
+.agregar.agregado {background:var(--acento)!important}
+.simbolo {display:grid;place-items:center}
+@media(min-width:761px){.plano{max-height:calc(100dvh - 188px);overflow-y:auto;scrollbar-width:thin}}
+.simbolo svg { width: 21px; height: 21px; overflow: visible; }
+.icoBolsa { transition: opacity 160ms, transform 160ms; }
+.icoListo { opacity: 0; stroke-dasharray: 22; stroke-dashoffset: 22; transition: opacity 160ms, stroke-dashoffset 300ms 80ms; }
+.agregado .icoBolsa { opacity: 0; transform: translateX(4px); }
+.agregado .icoListo { opacity: 1; stroke-dashoffset: 0; }
+.agregado .simbolo { transform: none; }
+.mensaje { min-height: 1.4em; margin: 10px 0 0; font-size: 11px; color: var(--tinta-2); }
+
+.mas { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: 12px; line-height: 1.6; color: var(--tinta-2); }
+.mas summary { display: flex; justify-content: space-between; list-style: none; cursor: pointer; padding: 4px 0; color: var(--tinta); }
+.mas summary::-webkit-details-marker { display: none; }
+.mas summary::after { content: '+'; font-size: 15px; font-weight: 300; color: var(--acento); }
+.mas[open] summary::after { content: '−'; }
+.mas ul { margin: 10px 0 0; padding: 0 0 0 16px; }
+.mas p { margin: 10px 0 0; }
+
+/* ── Diálogos ───────────────────────────────────────────────────────────── */
+
+.notaDlg, .bolsa { border: 0; border-radius: 0; background: var(--papel); color: var(--tinta); color-scheme: light; outline: 0; }
+.notaDlg::backdrop, .bolsa::backdrop { background: rgba(23, 20, 15, 0.35); }
+.notaDlg :focus-visible, .bolsa :focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+
+.notaDlg { width: min(680px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 60px; }
+.notaDlg h2 { margin: 0 0 24px; font-size: clamp(30px, 3.3vw, 46px); font-weight: 500; letter-spacing: -0.05em; line-height: 1.05; }
+.notaDlg p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--tinta-2); }
+.notaDlg .cerrar { position: absolute; top: 20px; right: 24px; font-size: 12px; padding: 10px 0; }
+.pasos { display: grid; gap: 13px; margin: 30px 0; padding: 25px 0; border-block: 1px solid var(--linea); font-size: 11px; letter-spacing: 0.08em; color: var(--tinta-2); }
+.notaDlg .letraChica { font-size: 12px; }
+.notaAcciones { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 30px; }
+.notaAcciones a { font-size: 13px; color: var(--tinta); }
+.principal { min-height: 48px; padding: 0 22px !important; border-radius: 999px; background: var(--tinta) !important; color: var(--papel) !important; font-size: 13px !important; }
+.principal span { margin-left: 10px; }
+
+.bolsa {
+  position: fixed; inset: 14px 14px 14px auto; margin: 0;
+  width: min(430px, calc(100vw - 28px)); height: calc(100dvh - 28px); max-height: none; max-width: none;
+  padding: 30px; overflow: auto; box-shadow: -20px 0 90px rgba(0, 0, 0, 0.2);
+}
+.bolsa[open] { animation: entraBolsa 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes entraBolsa { from { transform: translateX(24px); opacity: 0; } }
+.bolsaCabeza { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+.bolsaCabeza h2 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; }
+.bolsa .cerrar { width: 40px; height: 40px; font-size: 22px; line-height: 1; }
+.bolsaVacia { font-size: 14px; color: var(--tinta-2); }
+.bolsaVacia p { margin: 0 0 12px; }
+.bolsaGrande { font-size: 24px !important; letter-spacing: -0.03em; color: var(--tinta) !important; }
+.lineas { list-style: none; margin: 0; padding: 0; }
+.lineas li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--linea); }
+.lineas img { width: 110px; aspect-ratio: 3 / 2; object-fit: cover; background: var(--muro); }
+.lineas p { margin: 0; }
+.lineaModelo { font-size: 14px; font-weight: 600; }
+.lineaColor { margin-top: 3px !important; font-size: 12px; color: var(--tinta-2); }
+.lineaPrecio { margin-top: 6px !important; font-size: 13px; }
+.contador { display: flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 13px; }
+.contador button { min-width: 32px; height: 32px; border: 1px solid var(--linea) !important; }
+.contador button:disabled { opacity: 0.4; cursor: default; }
+.contador span { min-width: 24px; text-align: center; }
+.contador .quitar { margin-left: auto; border: 0 !important; text-decoration: underline; font-size: 12px; color: var(--tinta-2); }
+.subtotal { display: flex; justify-content: space-between; margin: 0; padding: 18px 0 10px; border-top: 1px solid var(--linea); font-size: 15px; font-weight: 600; }
+.bolsaNota { margin: 0 0 8px; font-size: 12px; line-height: 1.5; color: var(--tinta-2); }
+.pagar { width: 100%; min-height: 54px; margin-top: 14px; border-radius: 999px; background: var(--tinta) !important; color: var(--papel) !important; font-size: 13px; letter-spacing: 0.02em; }
+.pagar:active { transform: scale(0.98); }
+
+/* Piezas que vuelan, fuera de la página. */
+.vuelo { position: fixed; z-index: 40; object-fit: cover; transform-origin: 0 0; pointer-events: none; }
+.vueloBolsa { position: fixed; z-index: 40; width: 90px; height: 60px; object-fit: cover; border-radius: 4px; pointer-events: none; }
+
+/* ── Teléfono: la pared se recorre de arriba abajo ──────────────────────── */
+
+@media (max-width: 760px) {
+  .soloMovil { display: initial; }
+  .barra { height: 72px; padding: 0 20px; display: flex; gap: 18px; }
+  .marca { font-size: 20px; gap: 8px; }
+  .marca b { display: none; }
+  .nav { margin-left: auto; gap: 18px; }
+  .nav a[aria-current] { display: none; }
+  .btnBolsa { min-width: 0; }
+
+  .pie { min-height: 44px; padding: 0 20px; display: flex; justify-content: space-between; }
+  .pie p { display: none; }
+  .pie button span { margin-left: 7px; }
+  .edicion { font-size: 9px; letter-spacing: 0.08em; gap: 8px; }
+
+  .escena { position: static; display: block; place-items: normal; overflow: visible; padding: 100px 0 120px; background: var(--muro); }
+  .intro { position: static; padding: 0 20px 34px; }
+  .intro p { font-size: 10px; margin-bottom: 18px; }
+  .intro h1 { font-size: 36px; font-weight: 500; line-height: 1.02; }
+  .intro span { display: block; margin-top: 18px; font-size: 13px; color: var(--tinta-2); }
+  .pared { grid-template-columns: 1fr 1fr; row-gap: 26px; transform: none !important; transition: none; }
+  .pared::before, .pared::after { display: none; }
+  .celda { width: auto; }
+  /* Cada fila del teléfono son dos repisas vecinas de la misma pared: sólo se
+     funden arriba y abajo, de lado siguen siendo una sola foto. */
+  .foto img {
+    -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  }
+  .rotulo { display: none; }
+  .meta { display: flex; flex-direction: column; gap: 3px; padding: 4px 18px 0; }
+  .meta span { position: relative; width: max-content; max-width: 100%; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+  .meta small { font-size: 12px; color: var(--tinta-2); }
+  .encendida .meta span { color: var(--acento); }
+  .meta span::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px; background: var(--acento); transform: scaleX(0); transform-origin: left; transition: transform 160ms; }
+  .encendida .meta span::after { transform: scaleX(1); }
+
+  .dock {
+    position: fixed; left: 12px; right: 12px; bottom: 52px; z-index: 9;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 12px 16px 18px; background: var(--papel); box-shadow: 0 14px 40px rgba(23, 20, 15, 0.22);
+    animation: llega 160ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .dock p { margin: 0 0 5px; font-size: 14px; font-weight: 600; }
+  .dock span { font-size: 12px; color: var(--tinta-2); }
+  .dock button { flex: none; min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--tinta); color: var(--papel); font-size: 13px; }
+  .dock button:active { transform: scale(0.97); }
+
+  /* La ficha: el mismo orden que en el escritorio, pero en una columna. */
+  .producto {
+    position: fixed; inset: 0; z-index: 6; overflow: auto; overscroll-behavior: contain;
+    padding: 88px 20px 80px; background: var(--muro); pointer-events: auto;
+  }
+  .pagina[data-modo='pared'] .producto { display: none; }
+  .pagina[data-modo='ida'] .producto, .pagina[data-modo='vuelta'] .producto { visibility: visible; }
+  .pagina[data-modo='vuelta'] .producto > :not(.fotoMovil) { opacity: 0; transition: opacity 150ms; }
+  .encabezado, .plano { position: static; width: auto; }
+  .encabezado h1 { font-size: 32px; margin-bottom: 12px; }
+  .kicker { margin-bottom: 12px; }
+  .fotoMovil { position: relative; display: block; width: calc(100% + 40px); margin: 10px -20px 10px; aspect-ratio: 3 / 2; }
+  /* 6-dic-2026: la foto suelta es más clara que el muro (#ddd1c6 contra
+     #c9beb5); con 12 % de fundido se leía el rectángulo. El fundido largo
+     termina antes del par (arriba ~25 %) y después de la repisa (~80 %), y
+     el vuelo lleva el mismo, para que el zoom no arrastre un marco. */
+  .fotoMovil img, .vuelo {
+    -webkit-mask-image:
+      linear-gradient(transparent, rgba(0,0,0,.35) 8%, #000 22%, #000 82%, rgba(0,0,0,.35) 93%, transparent),
+      linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(transparent, rgba(0,0,0,.35) 8%, #000 22%, #000 82%, rgba(0,0,0,.35) 93%, transparent),
+      linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+    mask-composite: intersect;
+  }
+  /* en vuelo la foto va chica: 9 % de costado no alcanza a fundirla */
+  .vuelo {
+    -webkit-mask-image:
+      linear-gradient(transparent, rgba(0,0,0,.35) 8%, #000 22%, #000 82%, rgba(0,0,0,.35) 93%, transparent),
+      linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+    mask-image:
+      linear-gradient(transparent, rgba(0,0,0,.35) 8%, #000 22%, #000 82%, rgba(0,0,0,.35) 93%, transparent),
+      linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+  }
+  .fotoMovil img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* el pie flotaba encima de «Agregar a la bolsa» */
+  .pagina:not([data-modo='pared']) .pie { display: none; }
+  .fotoMovil .luzFicha { position: absolute; inset: 0; }
+  .agregar { min-height: 64px; }
+  .notaDlg { padding: 56px 24px 32px; }
+  .bolsa { padding: 24px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagina *, .pagina *::before, .pagina *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+}

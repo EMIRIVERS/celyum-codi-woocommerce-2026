@@ -1,0 +1,105 @@
+/* Black gallery wall. Keep the same wall throughout the camera move. */
+[data-modo] #coleccion, [data-modo] {background:#000}
+[data-modo] :is(header,footer) {background:#000;color:#f7f5ef}
+[data-modo] :is(header,footer,#coleccion){--tinta:#faf8f4;--tinta-2:#c5c1bb;--tinta-3:#aaa7a1;--acento:#f4a58c;--linea:#46433e;color:var(--tinta)}
+[data-modo] #coleccion .n:before,[data-modo] #coleccion .n:after{display:none}
+[data-modo] #coleccion .q img{visibility:hidden}
+[data-modo] #coleccion .q:before{content:"";position:absolute;inset:0;background:var(--par) center/100% 100% no-repeat;mask:var(--perfil) center / 100% 100% no-repeat}
+[data-modo] #coleccion .A{mix-blend-mode:normal}
+[data-modo] #coleccion .q{filter:drop-shadow(0 -1px 1px #ffffff24)}
+[data-modo] #coleccion button[aria-label^="01."], #coleccion img[src*="/ts-aj1-low-"], #coleccion :is(.K,.c):has(>img[src*="/ts-aj1-low-"]), body > img[src*="/ts-aj1-low-"]{--par:url("media/ts-aj1-low-960.webp");--perfil:url("media/mascara-ts-aj1-low.webp")}
+[data-modo] #coleccion button[aria-label^="02."], #coleccion img[src*="/bb-forum-"], #coleccion :is(.K,.c):has(>img[src*="/bb-forum-"]), body > img[src*="/bb-forum-"]{--par:url("media/bb-forum-960.webp");--perfil:url("media/mascara-bb-forum.webp")}
+[data-modo] #coleccion button[aria-label^="03."], #coleccion img[src*="/aj4-black-cat-"], #coleccion :is(.K,.c):has(>img[src*="/aj4-black-cat-"]), body > img[src*="/aj4-black-cat-"]{--par:url("media/aj4-black-cat-960.webp");--perfil:url("media/mascara-aj4-black-cat.webp")}
+[data-modo] #coleccion button[aria-label^="04."], #coleccion img[src*="/aj1-chicago-"], #coleccion :is(.K,.c):has(>img[src*="/aj1-chicago-"]), body > img[src*="/aj1-chicago-"]{--par:url("media/aj1-chicago-960.webp");--perfil:url("media/mascara-aj1-chicago.webp")}
+[data-modo] #coleccion button[aria-label^="05."], #coleccion img[src*="/vomero-5-"], #coleccion :is(.K,.c):has(>img[src*="/vomero-5-"]), body > img[src*="/vomero-5-"]{--par:url("media/vomero-5-960.webp");--perfil:url("media/mascara-vomero-5.webp")}
+[data-modo] #coleccion button[aria-label^="06."], #coleccion img[src*="/air-max-1-86-"], #coleccion :is(.K,.c):has(>img[src*="/air-max-1-86-"]), body > img[src*="/air-max-1-86-"]{--par:url("media/air-max-1-86-960.webp");--perfil:url("media/mascara-air-max-1-86.webp")}
+[data-modo] #coleccion button[aria-label^="07."], #coleccion img[src*="/samba-og-"], #coleccion :is(.K,.c):has(>img[src*="/samba-og-"]), body > img[src*="/samba-og-"]{--par:url("media/samba-og-960.webp");--perfil:url("media/mascara-samba-og.webp")}
+[data-modo] #coleccion button[aria-label^="08."], #coleccion img[src*="/speedcat-"], #coleccion :is(.K,.c):has(>img[src*="/speedcat-"]), body > img[src*="/speedcat-"]{--par:url("media/speedcat-960.webp");--perfil:url("media/mascara-speedcat.webp")}
+[data-modo] #coleccion button[aria-label^="09."], #coleccion img[src*="/nb-1906r-"], #coleccion :is(.K,.c):has(>img[src*="/nb-1906r-"]), body > img[src*="/nb-1906r-"]{--par:url("media/nb-1906r-960.webp");--perfil:url("media/mascara-nb-1906r.webp")}
+[data-modo] #coleccion button[aria-label^="10."], #coleccion img[src*="/kayano-14-"], #coleccion :is(.K,.c):has(>img[src*="/kayano-14-"]), body > img[src*="/kayano-14-"]{--par:url("media/kayano-14-960.webp");--perfil:url("media/mascara-kayano-14.webp")}
+[data-modo] #coleccion button[aria-label^="11."], #coleccion img[src*="/xt-6-"], #coleccion :is(.K,.c):has(>img[src*="/xt-6-"]), body > img[src*="/xt-6-"]{--par:url("media/xt-6-960.webp");--perfil:url("media/mascara-xt-6.webp")}
+[data-modo] #coleccion button[aria-label^="12."], #coleccion img[src*="/mexico-66-"], #coleccion :is(.K,.c):has(>img[src*="/mexico-66-"]), body > img[src*="/mexico-66-"]{--par:url("media/mexico-66-960.webp");--perfil:url("media/mascara-mexico-66.webp")}
+
+/* The collection, detail photograph and travelling image share a silhouette. */
+[data-modo] #coleccion :is(.K,.c) img,body > img[style][src*="/footwear-coleccion/media/"]{
+  mask:var(--perfil) center / 100% 100% no-repeat
+}
+[data-modo] #coleccion{--muro:#000}
+[data-modo] #coleccion .L{background:none}
+[data-modo] #coleccion :is(.K,.c){isolation:isolate}
+[data-modo] #coleccion :is(.K,.c)::before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 43% 28% at 50% 64%,#25221f 0%,#100f0e 49%,transparent 100%);
+}
+[data-modo] #coleccion .r input + span{background:#151515;color:#f6f5f2;border-color:#585652}
+[data-modo] #coleccion .r input:checked + span{background:#efece6;color:#191817;border-color:#efece6}
+[data-modo] #coleccion .r input:disabled + span{color:#898682;border-color:#393836;background:#090909}
+[data-modo] #coleccion .y{background:#f1eee8!important;color:#191817!important}
+[data-modo] #coleccion .y:disabled{background:#252422!important;color:#aba8a2!important}
+@media(min-width:761px){
+  [data-modo] #coleccion .n{transition:transform 900ms var(--curva),opacity 450ms ease}
+  [data-modo="pared"] #coleccion .n{transition:transform 1600ms var(--mirada),opacity 450ms ease}
+  [data-modo="ficha"] #coleccion .n{opacity:0;pointer-events:none}
+}
+
+/* Matte wall material and cast shadows from the photographed shelf. */
+[data-modo] #coleccion,
+[data-modo] #coleccion .s {
+  background-color:#000;
+  background-image:linear-gradient(105deg,rgba(3,4,4,.32),rgba(4,5,5,.45) 63%,rgba(0,0,0,.60)),url("media/microcemento-negro.webp");
+  background-size:cover;
+  background-position:center;
+}
+@media(min-width:761px){
+  [data-modo] #coleccion .s{background:transparent}
+}
+[data-modo] #coleccion :is(.K,.c)::before{
+  background:var(--par) center/100% 100% no-repeat;
+  filter:grayscale(1) brightness(.18) contrast(1.13);
+  mask-image:radial-gradient(ellipse 54% 45% at 50% 59%,black 46%,transparent 100%);
+}
+[data-modo] #coleccion .q {filter:none;isolation:isolate}
+[data-modo] #coleccion .q::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:var(--par) center/100% 100% no-repeat;
+  filter:grayscale(1) brightness(.18) contrast(1.13);
+  mask-image:radial-gradient(ellipse 54% 45% at 50% 59%,black 46%,transparent 100%);
+}
+[data-modo] #coleccion .A {background:none}
+[data-modo] #coleccion .A::after {
+  left:12%;right:12%;top:79.5%;height:1px;background:rgba(227,204,166,.38);
+  box-shadow:0 2px 5px 1px rgba(213,184,139,.19),0 5px 12px 2px rgba(187,158,111,.09);
+}
+[data-modo] :is(header,footer){background:#0c0d0d}
+@media(min-width:761px){
+  [data-modo] #coleccion .m {
+    width:clamp(260px,24vw,350px);right:4.5%;padding:0 0 0 22px;
+    border-left:1px solid #ffffff27;
+  }
+  [data-modo] #coleccion .g {max-width:30vw}
+}
+
+/* A separate matte ledge supports each pair. Its top plane meets
+   the sole at the same height throughout the camera transition. */
+[data-modo] #coleccion {
+  background-image:linear-gradient(110deg,rgba(8,8,8,.66),rgba(6,6,6,.79)),url("media/microcemento-negro.webp");
+}
+[data-modo] #coleccion .q::after,
+[data-modo] #coleccion :is(.K,.c)::before{
+  inset:69.8% 12% auto;height:4.4%;transform:none;filter:none;mask-image:none;
+  background:linear-gradient(to bottom,#484642 0%,#363531 50%,#53514d 52%,#272623 62%,#252421 100%);
+  box-shadow:0 5px 7px -3px #000b;
+}
+[data-modo] #coleccion .q::before{z-index:0}
+[data-modo] #coleccion .A::after{
+  left:20%;right:20%;top:73.6%;height:1px;background:#bba98955;
+  box-shadow:0 2px 5px #b49a6922;
+}
+@media(min-width:761px){
+  [data-modo="pared"] #coleccion .v{
+    top:83%;opacity:1;transform:translateX(-50%);font-size:clamp(11px,.86vw,14px);
+    font-weight:450;letter-spacing:.012em;text-transform:none;color:#c6c3bc;
+  }
+  [data-modo="pared"] #coleccion .x .v{color:white}
+  [data-modo] #coleccion .v small{display:none}
+}

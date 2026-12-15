@@ -1,0 +1,99 @@
+/* Payment option on the Footwear checkout. Keep WooCommerce's native radio. */
+#payment-method .wc-block-components-radio-control-accordion-option:has(.pey-codi-blocks-label) {
+  border: 1px solid #c8beb0;
+  border-inline-start: 3px solid #865037;
+  border-radius: 3px;
+  background: #faf7f1;
+  box-shadow: none;
+  overflow: visible;
+}
+#payment-method .wc-block-components-radio-control:has(.pey-codi-blocks-label) {
+  border: 0;
+  border-radius: 0;
+}
+#payment-method label:has(.pey-codi-blocks-label) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 8px;
+  box-shadow: none;
+  min-height: 44px;
+}
+#payment-method label:has(.pey-codi-blocks-label) input[type=radio] {
+  position: relative;
+  inset: auto;
+  transform: none;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+#payment-method .pey-codi-blocks-label {
+  font: 600 18px/1.25 "Celyum Inter Tight", sans-serif;
+  letter-spacing: -.025em;
+  color: #251e18;
+}
+#payment-method .pey-codi-blocks-label img,
+#payment-method .pey-codi-method__tile { display: none; }
+#payment-method .wc-block-components-radio-control-accordion-content:has(.pey-codi-method) {
+  padding: 0 20px 18px 52px;
+}
+#payment-method .pey-codi-method {
+  display: block;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color-scheme: light;
+  font-family: "Celyum Inter Tight", sans-serif;
+}
+#payment-method .pey-codi-method__text { gap: 3px; }
+#payment-method .pey-codi-method__desc { color: #352d26; font: 400 16px/1.45 "Celyum Inter Tight", sans-serif; }
+#payment-method .pey-codi-method__next { color: #66594f; font: 400 14px/1.45 "Celyum Inter Tight", sans-serif; }
+#payment-method label:has(.pey-codi-blocks-label):focus-within { outline: 2px solid #865037; outline-offset: 2px; }
+
+/* Tela clara y un resumen tipo recibo para la colección Footwear. */
+body.woocommerce-checkout:not(.woocommerce-order-received) {
+  background:#f5f2ed;
+  color:#211e1b;
+}
+.woocommerce-checkout .storefront-breadcrumb {margin:0;padding:16px 0 0}
+.woocommerce-checkout .site-main .entry-header {padding:clamp(20px,4vw,48px) 0 22px;margin:0;border-bottom:1px solid #b9afa3;text-align:left}
+.woocommerce-checkout .entry-header h1.entry-title {font-size:clamp(38px,5vw,70px);line-height:1;font-weight:620;letter-spacing:-.055em;margin:0}
+.woocommerce-checkout .wp-block-woocommerce-checkout {padding-top:clamp(18px,3vw,36px)}
+.woocommerce-checkout .wc-block-checkout__main .wc-block-components-checkout-step {background:#fffefa;border:1px solid #d9d2c8;border-radius:10px;padding:clamp(16px,2.2vw,28px);margin:0 0 14px}
+.woocommerce-checkout .wc-block-components-checkout-step__content {padding:0}
+.woocommerce-checkout .wc-block-checkout__main .wc-block-components-title {font-weight:620;letter-spacing:-.035em;line-height:1.2;font-size:clamp(20px,2vw,25px)}
+.woocommerce-checkout .wc-block-components-text-input input,
+.woocommerce-checkout .wc-blocks-components-select select {border-radius:5px!important;border-color:#91897e!important}
+.woocommerce-checkout .wc-block-components-order-summary .wc-block-components-order-summary-item__image {width:68px}
+.woocommerce-checkout .wc-block-components-order-summary-item__image img {width:68px;height:68px;object-fit:contain;background:#e8e1d8;border-radius:5px}
+.woocommerce-checkout .wc-block-components-order-summary-item__description .wc-block-components-product-name {font-weight:650;line-height:1.25}
+.woocommerce-checkout .wp-block-woocommerce-checkout-order-summary-block {background:#fffefa;border:1px solid #c9c0b3;border-top:4px solid #27231e;border-radius:6px;overflow:visible}
+.woocommerce-checkout .wc-block-components-checkout-order-summary__title {font-weight:650;letter-spacing:-.025em}
+.woocommerce-checkout .wc-block-components-totals-footer-item {background:#eae4db;font-weight:650;border-radius:0 0 5px 5px}
+.woocommerce-checkout .wc-block-components-checkout-place-order-button {min-height:54px;background:#201d19;color:white;font-weight:650;border-radius:6px;padding-inline:24px}
+.woocommerce-checkout .wc-block-components-checkout-place-order-button:hover {background:#493b31}
+.woocommerce-checkout #payment-method .wc-block-components-radio-control-accordion-option:has(.pey-codi-blocks-label) {border-radius:6px;background:#f5f1e9}
+@media(max-width:782px){
+  .woocommerce-checkout .site-main .entry-header{padding:20px 0 16px}
+  .woocommerce-checkout .wc-block-checkout__actions_row{gap:14px;flex-wrap:wrap}
+  .woocommerce-checkout .wc-block-components-checkout-place-order-button {width:100%}
+}
+
+.woocommerce-checkout .storefront-breadcrumb,
+.woocommerce-checkout .wc-block-checkout__add-note,
+.woocommerce-checkout .wc-block-components-totals-coupon,
+.woocommerce-checkout .wc-block-components-checkout-order-summary__title + .wc-block-components-checkout-order-summary__surface .wc-block-components-totals-coupon {display:none}
+.woocommerce-checkout .wc-block-components-checkout-step {padding:0 0 22px;background:transparent;border:none}
+.woocommerce-checkout .wc-block-components-checkout-step__title {font-weight:560;letter-spacing:-.035em}
+.woocommerce-checkout .wc-block-components-text-input input {min-height:54px;border-color:#c2bcb4!important;border-radius:5px!important}
+.woocommerce-checkout .wc-block-components-text-input input:focus {outline:2px solid #5b5047;outline-offset:2px}
+@media(max-width:782px){
+  .woocommerce-checkout .wc-block-checkout__order-summary {margin-bottom:18px}
+  .woocommerce-checkout .wc-block-components-checkout-step__content {padding:0}
+  .woocommerce-checkout .wc-block-components-checkout-place-order-button {border-radius:4px}
+  .woocommerce-checkout .wc-block-components-form .wc-block-components-text-input input {font-size:16px}
+}

@@ -1,0 +1,13 @@
+{
+  "name": "pey-codi-infra",
+  "private": true,
+  "description": "CLI de CDK fijada localmente (sin instalación global)",
+  "devDependencies": {
+    "aws-cdk": "^2.1000.0"
+  },
+  "scripts": {
+    "synth": "cdk synth",
+    "deploy": "cdk deploy",
+    "bootstrap": "cdk bootstrap"
+  }
+}

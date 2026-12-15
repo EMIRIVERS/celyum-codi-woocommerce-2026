@@ -1,0 +1,13 @@
+/* Ajustes: se apoya en los estilos nativos de WooCommerce; solo estado de conexión y resultado de la prueba. */
+.pey-codi-admin__status { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; }
+.pey-codi-admin__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #787c82; }
+.pey-codi-admin__dot.is-ok { background: #00a32a; }
+.pey-codi-admin__dot.is-warn { background: #dba617; }
+.pey-codi-admin__dot.is-error { background: #d63638; }
+#pey-codi-test-spinner { float: none; margin: 0 0 0 8px; vertical-align: middle; }
+.pey-codi-admin__result { margin-top: 12px; max-width: 560px; padding: 10px 14px; border-left: 4px solid #787c82; background: #fff; border-radius: 2px; box-shadow: 0 1px 1px rgba(0, 0, 0, .04); }
+.pey-codi-admin__result p { margin: 4px 0; }
+.pey-codi-admin__result code { word-break: break-all; user-select: all; }
+.pey-codi-admin__result.is-ok { border-color: #00a32a; }
+.pey-codi-admin__result.is-warn { border-color: #dba617; }
+.pey-codi-admin__result.is-error { border-color: #d63638; }

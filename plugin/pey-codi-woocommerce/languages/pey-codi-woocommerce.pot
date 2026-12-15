@@ -1,0 +1,445 @@
+# Paga con CoDi (pey) para WooCommerce. Texto fuente en español (México).
+msgid ""
+msgstr ""
+"Project-Id-Version: Paga con CoDi (pey) 1.0.0\n"
+"Language: es_MX\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: pey-codi-woocommerce\n"
+
+#: includes/class-pey-codi-backend.php:118
+msgid "El servicio de pagos no respondió correctamente."
+msgstr ""
+
+#: includes/class-pey-codi-blocks.php:64 includes/class-pey-codi-gateway.php:64
+msgid "Paga con CoDi"
+msgstr ""
+
+#: includes/class-pey-codi-blocks.php:67 includes/class-pey-codi-gateway.php:361
+msgid "Después de confirmar eliges: solicitud al celular o código QR."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:20
+msgid "Paga con CoDi (pey)"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:21
+msgid "Cobros con CoDi de pey."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:51
+msgid "Checkout"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:55
+msgid "Activar"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:57
+msgid "Aceptar pagos con CoDi"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:61
+msgid "Título"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:63
+msgid "Nombre del método en el checkout."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:68
+msgid "Descripción"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:71
+msgid "Paga al instante desde la app de tu banco, sin tarjeta."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:74 includes/class-pey-codi-gateway.php:144
+msgid "Conexión"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:78
+msgid "URL del servicio"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:80
+msgid "Empieza con https://"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:86
+msgid "ID de comercio"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:91
+msgid "Token"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:96
+msgid "Secreto de avisos"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:101
+msgid "Prueba"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:105
+msgid "Cobro"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:109
+msgid "Vigencia (min)"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:111
+msgid "Entre 6 y 60 minutos."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:121
+msgid "Enlace de pago"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:123
+msgid "Ofrecer enlace de pago (tarjeta, Apple Pay, Google Pay)"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:134
+msgid "No tienes permiso para ver estos ajustes."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:140
+msgid "Volver a los métodos de pago"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:145 includes/class-pey-codi-gateway.php:207
+msgid "Comprobando…"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:145
+msgid "Sin configurar"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:165
+msgid "Probar conexión"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:208
+msgid "No se pudo hacer la prueba."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:209
+msgid "URL del webhook:"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:210
+msgid "Verificada"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:211
+msgid "Falta el secreto del webhook"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:212
+msgid "Sin conexión"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:224
+msgid "No tienes permiso para hacer esta prueba."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:239
+msgid "Completa URL, ID de comercio y token."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:247
+msgid "ID de comercio o token incorrectos."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:248
+msgid "Sin respuesta del servicio. Revisa la URL."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:260
+msgid "Conexión correcta. Falta el secreto del webhook de pey."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:268
+msgid "Conexión y webhook verificados."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:285
+msgid "La URL del servicio debe empezar con https://"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:315
+msgid "Sin conexión con el servicio de pagos. Revisa los datos."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:317
+msgid "Falta el secreto del webhook de pey."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:319
+msgid "Conexión verificada."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:374
+msgid "No se pudo crear el pedido. Inténtalo de nuevo."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:377
+msgid "Esperando pago con CoDi."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:403 includes/class-pey-codi-gateway.php:491
+msgid "Pago recibido"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:405
+msgid "Pagado con CoDi"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:432
+msgid "Termina tu pago con CoDi"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:433
+msgid "Total a pagar"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:435
+msgid "Activa JavaScript para pagar con CoDi."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:468
+msgid "Tu celular (10 dígitos)"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:469
+msgid "El número que registraste en la app de tu banco."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:470
+msgid "Enviar solicitud a mi celular"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:471
+msgid "Cómo quieres pagar"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:472
+msgid "Solicitud a mi celular"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:473
+msgid "Llega a la app de tu banco y solo la autorizas."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:474
+msgid "Código QR"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:475
+msgid "Lo escaneas con la app de tu banco."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:476
+msgid "Tarjeta u otro medio"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:477
+msgid "Tarjeta, Apple Pay o Google Pay en la página de pey."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:478
+msgid "Mostrar el código QR"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:479
+msgid "Pagar con tarjeta u otro medio"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:480 includes/class-pey-codi-rest.php:203
+msgid "Escribe un celular de 10 dígitos."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:481
+msgid "Preparando tu cobro…"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:482
+msgid "Revisa tu celular"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:483
+msgid "Te enviamos la solicitud al celular terminado en %s. Ábrela en la app de tu banco y autoriza el pago."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:484
+msgid "Escanea y paga"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:485
+msgid "Abre la app de tu banco, elige pagar con CoDi y escanea este código."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:486
+msgid "Código QR de CoDi para pagar tu pedido"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:487
+msgid "Tiempo para pagar"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:488
+msgid "La solicitud venció"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:489
+msgid "Genera una nueva solicitud para pagar."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:490
+msgid "Generar una nueva solicitud"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:492
+msgid "Estamos actualizando tu pedido…"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:493
+msgid "Esperando tu pago"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:494
+msgid "Sin conexión. Reintentando…"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:495
+msgid "Paga con tarjeta u otro medio"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:496
+msgid "No pudimos crear el cobro"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:497
+msgid "Inténtalo de nuevo en unos segundos. Si el problema sigue, escríbenos."
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:498
+msgid "Intentar de nuevo"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:499
+msgid "Elegir otra forma de pagar"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:500
+msgid "Te llevamos al pago…"
+msgstr ""
+
+#: includes/class-pey-codi-gateway.php:501
+msgid "Revisando tu pedido…"
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:60
+msgid "solicitud al celular"
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:61
+msgid "código QR"
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:62
+msgid "enlace de pago"
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:65
+msgid "Cobro CoDi creado: %1$s. ID del cobro: %2$s."
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:85
+msgid "Aviso de pago CoDi ignorado: llegó por %1$s y el pedido es de %2$s. Revísalo en el portal de pey."
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:99
+msgid "Pago CoDi confirmado por pey. Transacción: %1$s. Referencia: %2$s."
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:113
+msgid "Pago CoDi"
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:115
+msgid "No tienes permiso para ver este pago."
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:123
+msgid "Pagado"
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:125
+msgid "Monto distinto"
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:127
+msgid "Pendiente"
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:129
+msgid "Sin cobro"
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:131
+msgid "Estado"
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:134
+msgid "Recibido"
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:137
+msgid "Transacción"
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:140
+msgid "Referencia"
+msgstr ""
+
+#: includes/class-pey-codi-orders.php:143
+msgid "Cobros"
+msgstr ""
+
+#: includes/class-pey-codi-rest.php:165
+msgid "Pedido no disponible."
+msgstr ""
+
+#: includes/class-pey-codi-rest.php:198
+msgid "Pago no disponible."
+msgstr ""
+
+#: includes/class-pey-codi-rest.php:212
+msgid "Espera un momento antes de volver a intentar."
+msgstr ""
+
+#: includes/class-pey-codi-rest.php:215
+msgid "Demasiados intentos. Inténtalo más tarde."
+msgstr ""
+
+#: includes/class-pey-codi-rest.php:224
+msgid "Pedido %s"
+msgstr ""
+
+#: includes/class-pey-codi-rest.php:235
+msgid "No pudimos crear el cobro. Inténtalo de nuevo en unos segundos."
+msgstr ""
+
+#: pey-codi-woocommerce.php:71
+msgid "Paga con CoDi (pey) requiere que WooCommerce esté instalado y activo."
+msgstr ""
+
+#: pey-codi-woocommerce.php:107
+msgid "Ajustes"
+msgstr ""

@@ -1,4 +1,4 @@
-"""Tienda demo pública (WordPress + WooCommerce) en Lightsail. Pila aparte y opcional."""
+"""Tienda demo pÃºblica (WordPress + WooCommerce) en Lightsail. Pila aparte y opcional."""
 from aws_cdk import CfnOutput, Stack, aws_lightsail as ls
 from constructs import Construct
 
@@ -6,7 +6,7 @@ USER_DATA = """#!/bin/bash
 # Primer arranque de la imagen WordPress de Bitnami: instala WooCommerce y deja la tienda en MXN.
 set -e
 sleep 60
-WP_ROOT=$(find /var/www -maxdepth 3 -name wp-load.php -printf '%h\\n' | head -n 1)
+WP_ROOT=$(find /opt/bitnami/wordpress /var/www -maxdepth 3 -name wp-load.php -printf '%h\\n' 2>/dev/null | head -n 1)
 test -n "$WP_ROOT"
 if ! command -v wp >/dev/null 2>&1; then
   curl --fail --silent --show-error --location https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /usr/local/bin/wp
@@ -37,5 +37,5 @@ class DemoStoreStack(Stack):
         ip = ls.CfnStaticIp(self, "StoreIp", static_ip_name="pey-codi-demo-ip", attached_to=instance.instance_name)
         ip.add_dependency(instance)
         CfnOutput(self, "StoreIpAddress", value=ip.attr_ip_address,
-                  description="Apunta aquí un registro A del dominio de la demo y activa HTTPS con bncert")
+                  description="Apunta aquÃ­ un registro A del dominio de la demo y activa HTTPS con bncert")
         CfnOutput(self, "StoreDomain", value=domain or "(sin dominio: define demo_domain)")

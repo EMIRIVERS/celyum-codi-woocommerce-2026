@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Aplicación CDK: pila del backend CoDi y (opcional) tienda demo en Lightsail.
+"""AplicaciÃ³n CDK: pila del backend CoDi y (opcional) tienda demo en Lightsail.
 
 Contexto (cdk.json o -c clave=valor):
-  (el código de alta de comercios se genera en Secrets Manager; ver la salida RegistrationCodeSecretArn)
+  (el cÃ³digo de alta de comercios se genera en Secrets Manager; ver la salida RegistrationCodeSecretArn)
   alarm_email        correo para las alarmas
   demo_store=true    incluye la pila de la tienda demo WordPress + WooCommerce
-  demo_domain        dominio (A -> IP estática) para HTTPS de la tienda demo
+  demo_domain        dominio (A -> IP estÃ¡tica) para HTTPS de la tienda demo
 """
 import sys
 from pathlib import Path
@@ -27,4 +27,8 @@ CodiBackendStack(app, "PeyCodiBackend", code_dir=str(build()), env=env,
 if str(app.node.try_get_context("demo_store")).lower() == "true":
     DemoStoreStack(app, "PeyCodiDemoStore", env=env, domain=app.node.try_get_context("demo_domain") or "")
 
-app.synth()
+assembly = app.synth()
+domain = app.node.try_get_context("demo_domain")
+if domain and str(app.node.try_get_context("demo_store")).lower() == "true":
+    from paquete import empaquetar
+    empaquetar(Path(assembly.directory) / "footwear.zip", domain)
